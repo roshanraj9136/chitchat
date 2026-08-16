@@ -11,6 +11,7 @@ public class RoomEntity {
     //ROOMS( room_id, roomname, maximum_capacity, created_timestamp )
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
+    @Convert(converter = com.example.chitchat.config.UUIDCryptoConverter.class)
     private UUID roomId;
 
     @Column(nullable = false)

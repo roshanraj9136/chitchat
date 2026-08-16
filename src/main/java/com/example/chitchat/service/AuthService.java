@@ -15,10 +15,12 @@ public class AuthService {
 
     private final UserRepository userRepository;
     private final JWTService jwtService;
+    private final org.springframework.security.crypto.password.PasswordEncoder passwordEncoder;
 
-    public AuthService(UserRepository userRepository, JWTService jwtService ){
+    public AuthService(UserRepository userRepository, JWTService jwtService, org.springframework.security.crypto.password.PasswordEncoder passwordEncoder){
         this.userRepository = userRepository;
         this.jwtService = jwtService;
+        this.passwordEncoder = passwordEncoder;
     }
 
     public AuthResponse authorizeUser(AuthRequest req){
@@ -30,7 +32,7 @@ public class AuthService {
 
         UserEntity foundUser = user.get();
 
-        if( foundUser.getPassword().equals(password) ){
+        if( passwordEncoder.matches(password, foundUser.getPassword()) ){
             try{
                 String accessToken = jwtService.generateAccessToken(username);
                 String refreshToken = jwtService.generateRefreshToken(username);

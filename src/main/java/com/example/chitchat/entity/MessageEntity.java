@@ -14,12 +14,14 @@ public class MessageEntity {
     private UUID messageId;
 
     @Column(nullable = false)
+    @Convert(converter = com.example.chitchat.config.UUIDCryptoConverter.class)
     private UUID roomId;
 
     @Column(nullable = false)
     private String username;
 
     @Column(nullable = false)
+    @Convert(converter = com.example.chitchat.config.StringCryptoConverter.class)
     private String content;
 
     @Column(nullable = false)
