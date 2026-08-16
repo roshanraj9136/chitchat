@@ -7,6 +7,7 @@ import java.util.UUID;
 @Embeddable
 public class UsersRoomsRolesIdEntity {
     private String username;
+    @jakarta.persistence.Convert(converter = com.example.chitchat.config.UUIDCryptoConverter.class)
     private UUID roomId;
 
     public UsersRoomsRolesIdEntity(){}

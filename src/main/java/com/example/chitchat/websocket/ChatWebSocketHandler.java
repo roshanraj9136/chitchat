@@ -54,7 +54,7 @@ public class ChatWebSocketHandler extends TextWebSocketHandler {
             ChatMessageResponse messageToSend = new ChatMessageResponse();
 
             messageToSend.setMessageId(savedMessage.getMessageId());
-            messageToSend.setContent(savedMessage.getContent());
+            messageToSend.setContent(request.getContent());
             messageToSend.setCreatedTimestamp(savedMessage.getCreatedTimestamp());
             messageToSend.setSender(username);
             messageToSend.setRoomId(savedMessage.getRoomId());
